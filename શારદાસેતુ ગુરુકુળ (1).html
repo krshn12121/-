@@ -1,0 +1,967 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>શારદાસેતુ ગુરુકુળ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;700&display=swap">
+<style>
+:root {
+  /* Layout: graph-paper ground with faint maths and science marks; left-aligned masthead with a number-line bridge; one ask panel; six collapsible answer sections; navy footer band with puzzle and speed game. */
+  --bg: #EDF2F8;
+  --surface: #FFFFFF;
+  --ink: #12233F;
+  --ink2: #44577A;
+  --line: #C6D3E4;
+  --grid: rgba(18, 35, 63, 0.055);
+  --mark: rgba(18, 35, 63, 0.075);
+  --accent: #B85A0B;
+  --accent-soft: #FBE9D6;
+  --on-accent: #FFFFFF;
+  --teal: #10736A;
+  --indigo: #2F4BA8;
+  --good: #14794A;
+  --good-soft: #DDF3E6;
+  --bad: #B3261E;
+  --bad-soft: #FBE3E1;
+  --foot: #12233F;
+  --foot-ink: #E8EEF8;
+  --foot-ink2: #A9B9D6;
+  --foot-line: #2C4068;
+  --font: "Times New Roman", "Arial Unicode MS", "Noto Sans Gujarati", "Shruti", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1322; --surface: #121E36; --ink: #E7EEF9; --ink2: #A3B3CF; --line: #263A5E;
+    --grid: rgba(150, 180, 230, 0.06); --mark: rgba(160, 190, 240, 0.085);
+    --accent: #F2A03D; --accent-soft: #3A2A14; --on-accent: #1B1203;
+    --teal: #56C7B9; --indigo: #8FA6FF; --good: #5FD39A; --good-soft: #11301F;
+    --bad: #FF8C84; --bad-soft: #3A1715;
+    --foot: #060B16; --foot-ink: #E7EEF9; --foot-ink2: #98A9C8; --foot-line: #1D2D4D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1322; --surface: #121E36; --ink: #E7EEF9; --ink2: #A3B3CF; --line: #263A5E;
+  --grid: rgba(150, 180, 230, 0.06); --mark: rgba(160, 190, 240, 0.085);
+  --accent: #F2A03D; --accent-soft: #3A2A14; --on-accent: #1B1203;
+  --teal: #56C7B9; --indigo: #8FA6FF; --good: #5FD39A; --good-soft: #11301F;
+  --bad: #FF8C84; --bad-soft: #3A1715;
+  --foot: #060B16; --foot-ink: #E7EEF9; --foot-ink2: #98A9C8; --foot-line: #1D2D4D;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.bgmark { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; color: var(--mark); pointer-events: none; font-family: "Times New Roman", serif; }
+.page { position: relative; z-index: 1; }
+.wrap {
+  width: 100%; max-width: 980px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.mast { padding-block: 2.2rem 1.2rem; }
+h1 { font-size: clamp(2.7rem, 10.5vw, 5.6rem); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h1 .setu { color: var(--accent); }
+.sub { margin-top: 0.7rem; font-size: clamp(1.1rem, 3.6vw, 1.4rem); line-height: 1.6; max-width: 34em; color: var(--ink2); text-wrap: balance; }
+.sig { margin-top: 0.3rem; font-weight: 700; color: var(--ink); }
+.ref { display: inline-block; margin-top: 1rem; padding: 0.15rem 0.9rem; border: 1.5px solid var(--indigo); color: var(--indigo); border-radius: 999px; font-weight: 700; font-size: 0.95rem; }
+#bridge { display: block; width: 100%; max-width: 640px; height: auto; margin-top: 1.3rem; overflow: visible; }
+#bridge .deck { stroke: var(--ink); stroke-width: 2; }
+#bridge .tick { stroke: var(--ink2); stroke-width: 1.2; }
+#bridge .arch { stroke: var(--accent); stroke-width: 3; fill: none; }
+#bridge .hang { stroke: var(--ink2); stroke-width: 1; }
+#bridge .lbl { fill: var(--ink2); font-size: 10px; font-family: "Times New Roman", serif; }
+#bridge .pi { fill: var(--indigo); font-size: 30px; font-family: "Times New Roman", serif; font-style: italic; }
+#bridge .orb { stroke: var(--teal); stroke-width: 1.6; fill: none; }
+#bridge .nuc { fill: var(--teal); }
+
+/* Welcome */
+.welcome { padding-block: 1.6rem 1rem; }
+.welcome h2 { font-size: clamp(1.4rem, 4.5vw, 1.9rem); line-height: 1.4; }
+.welcome p { margin-top: 0.6rem; max-width: 40em; color: var(--ink2); }
+.six { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.9rem 1.8rem; }
+.six li { display: flex; gap: 0.8rem; align-items: baseline; min-width: 0; }
+.six .n { flex: none; font-size: 2.1rem; line-height: 1; font-weight: 700; color: var(--accent); min-width: 1.3rem; font-variant-numeric: tabular-nums; }
+.six b { display: block; line-height: 1.4; }
+.six span.d { display: block; font-size: 0.92rem; color: var(--ink2); line-height: 1.5; }
+
+/* Ask panel */
+.ask { margin-top: 1.4rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 1.3rem clamp(0.9rem, 3vw, 1.6rem) 1.4rem; box-shadow: 0 6px 24px rgba(18, 35, 63, 0.08); }
+.ask h2 { font-size: clamp(1.4rem, 4.6vw, 1.9rem); line-height: 1.4; }
+.ask .lead { margin-top: 0.3rem; color: var(--ink2); }
+.fact { margin-top: 0.9rem; padding: 0.6rem 0.9rem; background: var(--accent-soft); border-radius: 6px; font-size: 0.97rem; line-height: 1.55; display: flex; gap: 0.7rem; align-items: baseline; flex-wrap: wrap; }
+.fact strong { color: var(--accent); }
+.linkbtn { background: none; border: 0; padding: 0.2rem 0.3rem; color: var(--indigo); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.chip-btn { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer; font-size: 0.95rem; min-height: 40px; text-align: left; }
+.chip-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+.modebar { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-top: 1.2rem; }
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 0.35rem 1rem; cursor: pointer; min-height: 42px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+.help summary { cursor: pointer; color: var(--indigo); list-style: none; min-height: 42px; display: inline-flex; align-items: center; text-decoration: underline; }
+.help summary::-webkit-details-marker { display: none; }
+.help .box { margin-top: 0.4rem; padding: 0.8rem 1rem; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.95rem; line-height: 1.7; }
+.help code { font-family: "Times New Roman", "Arial Unicode MS", "Noto Sans Gujarati", serif; background: var(--accent-soft); padding: 0 0.3rem; border-radius: 3px; }
+textarea#q { display: block; width: 100%; min-height: 8.2rem; margin-top: 0.7rem; padding: 0.8rem 0.9rem; font-size: 18px; line-height: 1.6; background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; resize: vertical; }
+textarea#q:focus { border-color: var(--indigo); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 30%, transparent); }
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.8rem; }
+.tbtn { display: inline-flex; align-items: center; gap: 0.45rem; border: 1.5px solid var(--ink); background: transparent; border-radius: 8px; padding: 0.35rem 0.9rem; cursor: pointer; min-height: 46px; }
+.tbtn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.tbtn[aria-pressed="true"] { background: var(--bad); color: #fff; border-color: var(--bad); }
+.tbtn:hover { background: var(--accent-soft); }
+.tbtn[aria-pressed="true"]:hover { background: var(--bad); }
+.miclang { min-height: 46px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 0.5rem; }
+.go { margin-left: auto; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.1rem; border-radius: 8px; padding: 0.5rem 1.6rem; min-height: 50px; cursor: pointer; }
+.go:disabled { opacity: 0.55; cursor: not-allowed; }
+.partial { min-height: 1.4em; margin-top: 0.4rem; color: var(--ink2); font-style: italic; }
+.thumb { display: none; align-items: center; gap: 0.7rem; margin-top: 0.7rem; }
+.thumb.on { display: flex; }
+.thumb img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--line); }
+.note { margin-top: 0.7rem; min-height: 1.4em; color: var(--bad); font-weight: 700; }
+.fine { margin-top: 0.4rem; font-size: 0.88rem; color: var(--ink2); }
+
+/* Answer */
+#answer { margin-top: 1.6rem; scroll-margin-top: 1rem; }
+.qecho { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.8rem 1rem; border-left: 5px solid var(--teal); background: var(--surface); border-radius: 0 8px 8px 0; }
+.qecho img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; flex: none; }
+.qecho div { min-width: 0; overflow-wrap: anywhere; }
+.qecho small { display: block; color: var(--teal); font-weight: 700; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 0.8rem; min-height: 46px; }
+.status .msg { color: var(--ink2); font-style: italic; }
+.dots::after { content: ""; display: inline-block; width: 1.4em; text-align: left; animation: dots 1.2s steps(4, end) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
+.sec { border-top: 1.5px solid var(--line); }
+.sec:last-of-type { border-bottom: 1.5px solid var(--line); }
+.sec > summary { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0; cursor: pointer; list-style: none; min-height: 56px; }
+.sec > summary::-webkit-details-marker { display: none; }
+.sec .num { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sec h3 { flex: 1; min-width: 0; font-size: 1.2rem; line-height: 1.4; }
+.sec .st { flex: none; font-size: 0.85rem; padding: 0.05rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); }
+.sec[data-state="live"] .st { border-color: var(--accent); color: var(--accent); }
+.sec[data-state="done"] .st { border-color: var(--good); color: var(--good); }
+.sec > summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--ink2); border-bottom: 2px solid var(--ink2); transform: rotate(45deg); margin: 0 0.3rem 0.25rem 0.1rem; transition: transform 0.15s; }
+.sec[open] > summary::after { transform: rotate(-135deg); margin-bottom: -0.2rem; }
+.body { padding: 0.2rem 0 1.4rem 0; min-width: 0; overflow-wrap: anywhere; }
+.body p + p, .body p + ul, .body p + ol, .body ul + p, .body ol + p, .body h4 + p { margin-top: 0.7rem; }
+.body h4 { margin-top: 1rem; font-size: 1.08rem; color: var(--teal); }
+.body ul, .body ol { margin: 0.6rem 0 0; padding-left: 1.5rem; }
+.body li + li { margin-top: 0.35rem; }
+.body strong { color: var(--ink); }
+.body .pend { color: var(--ink2); font-style: italic; }
+.fig { margin: 1rem 0 0; padding: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.fig svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; color: var(--ink); fill: none; stroke: currentColor; }
+.fig svg text { fill: currentColor; stroke: none; font-family: "Times New Roman", "Arial Unicode MS", "Noto Sans Gujarati", serif; }
+.fig figcaption { text-align: center; font-size: 0.85rem; color: var(--ink2); margin-top: 0.3rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+.btn2 { border: 1.5px solid var(--ink); background: transparent; border-radius: 8px; padding: 0.4rem 1.1rem; cursor: pointer; min-height: 46px; }
+.btn2:hover { background: var(--accent-soft); }
+.outmsg { padding: 1rem 1.2rem; border-left: 5px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; margin-top: 0.8rem; }
+
+/* CBQ */
+.case { padding: 1rem 1.1rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; }
+.case + .case { margin-top: 1rem; }
+.case .ch { font-weight: 700; color: var(--indigo); font-size: 1.1rem; }
+.case .ctext { margin-top: 0.4rem; }
+.qb { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); }
+.qb .qt { font-weight: 700; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem; margin-top: 0.6rem; }
+.opt { text-align: left; border: 1.5px solid var(--line); background: var(--bg); border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; min-height: 46px; display: flex; gap: 0.5rem; min-width: 0; }
+.opt b { flex: none; color: var(--indigo); }
+.opt span { min-width: 0; overflow-wrap: anywhere; }
+.opt:hover:not(:disabled) { border-color: var(--indigo); }
+.opt.pick { border-color: var(--indigo); box-shadow: inset 0 0 0 1.5px var(--indigo); }
+.opt.ok { border-color: var(--good); background: var(--good-soft); box-shadow: inset 0 0 0 1.5px var(--good); }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); box-shadow: inset 0 0 0 1.5px var(--bad); }
+.opt:disabled { cursor: default; color: inherit; }
+.fb { margin-top: 0.6rem; padding: 0.5rem 0.8rem; border-radius: 6px; font-size: 0.97rem; line-height: 1.6; }
+.fb.ok { background: var(--good-soft); color: var(--ink); border-left: 4px solid var(--good); }
+.fb.bad { background: var(--bad-soft); color: var(--ink); border-left: 4px solid var(--bad); }
+.fb b.t-ok { color: var(--good); }
+.fb b.t-bad { color: var(--bad); }
+.score { margin-top: 1rem; font-weight: 700; color: var(--teal); }
+.key { padding: 0.7rem 1rem; background: var(--accent-soft); border-radius: 8px; font-weight: 700; }
+
+/* Footer */
+footer { position: relative; z-index: 1; margin-top: 3rem; background: var(--foot); color: var(--foot-ink); padding-block: 2.4rem 2.2rem; padding-bottom: calc(2.2rem + env(safe-area-inset-bottom, 0px)); }
+footer .big { font-size: clamp(1.5rem, 5.4vw, 2.3rem); line-height: 1.4; max-width: 24em; text-wrap: balance; }
+footer .big em { font-style: normal; color: #F2A03D; }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; margin-top: 1.6rem; }
+.game { border: 1.5px solid var(--foot-line); border-radius: 10px; padding: 1.1rem 1.2rem; min-width: 0; }
+.game h3 { font-size: 1.15rem; display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+.game .tag { font-size: 0.82rem; color: #F2A03D; border: 1px solid #F2A03D; border-radius: 999px; padding: 0 0.6rem; }
+.game p.pz { margin-top: 0.6rem; }
+.game .ans { margin-top: 0.6rem; padding: 0.5rem 0.8rem; background: rgba(255, 255, 255, 0.07); border-radius: 6px; color: var(--foot-ink); }
+.game .row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; align-items: center; }
+.fbtn { border: 1.5px solid var(--foot-ink2); background: transparent; color: var(--foot-ink); border-radius: 8px; padding: 0.35rem 1rem; cursor: pointer; min-height: 44px; }
+.fbtn:hover { background: rgba(255, 255, 255, 0.1); }
+.fbtn.main { background: #F2A03D; color: #1B1203; border-color: #F2A03D; font-weight: 700; }
+.game input { width: 8rem; min-height: 44px; border-radius: 8px; border: 1.5px solid var(--foot-ink2); background: transparent; color: var(--foot-ink); padding: 0 0.7rem; font-size: 1.2rem; }
+.expr { font-size: 2rem; line-height: 1.3; margin-top: 0.4rem; font-variant-numeric: tabular-nums; }
+.gmsg { margin-top: 0.5rem; min-height: 1.6em; }
+.gmsg.ok { color: #7EE0A9; }
+.gmsg.no { color: #FF9C94; }
+.signoff { margin-top: 1.8rem; color: var(--foot-ink2); }
+.signoff b { color: var(--foot-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dots::after { animation: none; content: "..."; }
+  .sec > summary::after { transition: none; }
+}
+@media (max-width: 520px) {
+  .go { width: 100%; margin-left: 0; }
+}
+</style>
+
+<svg class="bgmark" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="sym" width="420" height="380" patternUnits="userSpaceOnUse">
+      <g fill="currentColor" stroke="none">
+        <text x="16" y="44" font-size="22" transform="rotate(-5 16 44)">a² + b² = c²</text>
+        <text x="16" y="128" font-size="24" transform="rotate(4 16 128)">E = mc²</text>
+        <text x="150" y="104" font-size="18">√2 ≈ 1.414</text>
+        <text x="16" y="214" font-size="19" transform="rotate(-4 16 214)">sin²θ + cos²θ = 1</text>
+        <text x="16" y="300" font-size="22">F = ma</text>
+        <text x="118" y="300" font-size="22">V = IR</text>
+        <text x="16" y="356" font-size="16">1 + 2 + … + n = n(n + 1)/2</text>
+        <text x="236" y="262" font-size="20">H₂O</text>
+        <text x="300" y="370" font-size="20">π ≈ 3.14159</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M250 74 L350 74 L350 18 Z"/>
+        <path d="M340 74 L340 64 L350 64"/>
+        <ellipse cx="348" cy="148" rx="34" ry="12"/>
+        <ellipse cx="348" cy="148" rx="34" ry="12" transform="rotate(60 348 148)"/>
+        <ellipse cx="348" cy="148" rx="34" ry="12" transform="rotate(120 348 148)"/>
+        <polygon points="340,184 366,199 366,229 340,244 314,229 314,199"/>
+        <circle cx="340" cy="214" r="10"/>
+        <path d="M220 360 Q262 270 304 360"/>
+        <path d="M262 290 L262 366" stroke-dasharray="3 3"/>
+        <circle cx="186" cy="176" r="20"/>
+        <path d="M186 176 L206 176"/>
+      </g>
+      <circle cx="348" cy="148" r="4" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#sym)"/>
+</svg>
+
+<div class="page">
+<header class="mast">
+  <div class="wrap">
+    <h1>શારદા<span class="setu">સેતુ</span> ગુરુકુળ</h1>
+    <p class="sub">માં શારદાની કંઠમાળના ફૂલ કરમાય ન જાય તેનું ધ્યાન રાખવાનું છે.</p>
+    <p class="sig">~ Tr.DMSolanki</p>
+    <p class="ref">સંદર્ભ : GCERT ધોરણ 9, 10 ગણિત, વિજ્ઞાન</p>
+    <svg id="bridge" viewBox="0 0 640 100" role="img" aria-label="સંખ્યારેખા પર બનેલો સેતુ: એક છેડે π, બીજા છેડે પરમાણુ"></svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="welcome">
+    <h2>શારદાસેતુ ગુરુકુળમાં આપનું સ્વાગત છે.</h2>
+    <p>આપ અહીં ધોરણ 9, 10 ગણિત, વિજ્ઞાનના કોઈ પણ પ્રશ્ન કે દાખલા પૂછી શકો છો. જેનાં જવાબ સ્વરૂપે આપને મૂળ પ્રશ્નનો નીચેની છ બાબતો મળશે.</p>
+    <ol class="six">
+      <li><span class="n">1</span><div><b>વિસ્તૃત ઉત્તર</b><span class="d">આકૃતિ અને ગણતરી સહિત</span></div></li>
+      <li><span class="n">2</span><div><b>ગાણિતિક કે વૈજ્ઞાનિક પદોની વ્યાખ્યા</b><span class="d">પાઠયપુસ્તકની ભાષામાં</span></div></li>
+      <li><span class="n">3</span><div><b>આ પ્રશ્ન સંદર્ભિત અન્ય મુદ્દાઓ</b><span class="d">જવાબ સાથે જોડાયેલા મહત્ત્વના મુદ્દા</span></div></li>
+      <li><span class="n">4</span><div><b>પ્રશ્નને સમાન અન્ય સ્વાધ્યાય પ્રશ્નો</b><span class="d">વધુ મહાવરા માટે</span></div></li>
+      <li><span class="n">5</span><div><b>CBQ</b><span class="d">સંદર્ભ આધારિત પ્રશ્નો, જાતે ઉકેલી જુઓ</span></div></li>
+      <li><span class="n">6</span><div><b>CBQ ઉત્તર</b><span class="d">ઉત્તરચાવી અને સમજૂતી</span></div></li>
+    </ol>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="askH">
+    <h2 id="askH">આજે કયો સવાલ તમને સતાવે છે?</h2>
+    <p class="lead">નાનો પ્રશ્ન હોય કે અઘરો દાખલો, અહીં પૂછો. એક સવાલમાંથી આખો મુદ્દો ખૂલશે.</p>
+    <div class="fact" id="fact"><span><strong>શું તમે જાણો છો?</strong> <span id="factText"></span></span><button class="linkbtn" id="factNext" type="button">બીજું જાણો</button></div>
+    <div class="chips" id="chips"></div>
+
+    <div class="modebar">
+      <div class="seg" role="group" aria-label="ટાઇપિંગની રીત">
+        <button type="button" id="modeGu" aria-pressed="true">ગુજરાતી ટાઇપિંગ</button>
+        <button type="button" id="modeEn" aria-pressed="false">English</button>
+      </div>
+      <details class="help" id="help">
+        <summary>ગુજરાતી કેવી રીતે ટાઇપ કરવું?</summary>
+        <div class="box">
+          અંગ્રેજી અક્ષરોમાં બોલાય એમ લખો અને તે આપમેળે ગુજરાતી બનશે.<br>
+          ઉદા. <code>gaNit vigyaan</code> → ગણિત વિજ્ઞાન, <code>prashn</code> → પ્રશ્ન, <code>lakho</code> → લખો<br>
+          <code>aa</code> ા · <code>ee</code> ી · <code>oo</code> ૂ · <code>ai</code> ૈ · <code>au</code> ૌ · <code>M</code> ં<br>
+          <code>T D N L</code> → ટ ડ ણ ળ · <code>sh</code> શ · <code>Sh</code> ષ · <code>chh</code> છ · <code>ksh</code> ક્ષ · <code>gy</code> જ્ઞ<br>
+          x², √ જેવા ચિહ્નો કે અંગ્રેજી શબ્દો લખવા હોય તો ઉપરથી English પસંદ કરો (Ctrl + Space થી પણ બદલાય).
+        </div>
+      </details>
+    </div>
+
+    <textarea id="q" rows="4" placeholder="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="તમારો પ્રશ્ન"></textarea>
+    <div class="partial" id="partial" aria-live="polite"></div>
+    <div class="thumb" id="thumb"><img id="thumbImg" alt="પસંદ કરેલો ફોટો"><button type="button" class="linkbtn" id="thumbX">ફોટો કાઢી નાખો</button></div>
+
+    <div class="tools">
+      <span id="micWrap" hidden>
+        <button type="button" class="tbtn" id="mic" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span id="micTxt">બોલીને પૂછો</span>
+        </button>
+        <select id="micLang" class="miclang" aria-label="બોલવાની ભાષા">
+          <option value="gu">ગુજરાતી</option>
+          <option value="hi">हिन्दी</option>
+          <option value="en">English</option>
+        </select>
+      </span>
+      <label class="tbtn" id="photoBtn" hidden for="photoIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>ફોટો મોકલો</span>
+      </label>
+      <input type="file" id="photoIn" accept="image/*" hidden>
+      <button type="button" class="go" id="go" disabled>પ્રશ્ન પૂછો</button>
+    </div>
+    <div class="note" id="note" role="status" aria-live="polite"></div>
+    <p class="fine" id="fine">પહેલી વાર પૂછશો ત્યારે જવાબ તૈયાર કરવા માટે તમારી પરવાનગી મંગાશે.</p>
+  </section>
+
+  <section id="answer" hidden aria-live="off">
+    <div class="qecho"><img id="echoImg" alt="" hidden><div><small>તમારો પ્રશ્ન</small><span id="echoTxt"></span></div></div>
+    <div class="status"><span class="msg" id="msg"></span><button type="button" class="btn2" id="stop" hidden>રોકો</button></div>
+    <div id="outBox" class="outmsg" hidden></div>
+    <div id="secs"></div>
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn2" id="regen">ફરી જવાબ મેળવો</button>
+      <button type="button" class="btn2" id="newq">નવો પ્રશ્ન પૂછો</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">સવાલ પૂછવો એ જ શીખવાની પહેલી સીડી છે. આજે એક સવાલ <em>વધારે</em> પૂછો.</p>
+    <div class="games">
+      <div class="game" id="puzzle">
+        <h3>આજનો કોયડો <span class="tag" id="pzTag"></span></h3>
+        <p class="pz" id="pzText"></p>
+        <div class="ans" id="pzAns" hidden></div>
+        <div class="row"><button type="button" class="fbtn main" id="pzShow">જવાબ જુઓ</button><button type="button" class="fbtn" id="pzNext">બીજો કોયડો</button></div>
+      </div>
+      <div class="game" id="speed">
+        <h3>ઝડપથી ગણો <span class="tag" id="spScore">સતત સાચા: 0</span></h3>
+        <div class="expr" id="spExpr"></div>
+        <div class="row"><input id="spIn" type="text" inputmode="numeric" autocomplete="off" aria-label="તમારો જવાબ"><button type="button" class="fbtn main" id="spGo">તપાસો</button><button type="button" class="fbtn" id="spSkip">છોડો</button></div>
+        <div class="gmsg" id="spMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="signoff">શારદાસેતુ ગુરુકુળ · સંદર્ભ: GCERT ધોરણ 9, 10 ગણિત, વિજ્ઞાન<br><b>~ Tr. DMSolanki</b></p>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Bridge logo ---------- */
+  (function () {
+    var s = '';
+    s += '<line class="deck" x1="0" y1="70" x2="640" y2="70"/>';
+    for (var i = 0; i <= 15; i++) {
+      var x = 40 + i * 37.3;
+      s += '<line class="tick" x1="' + x.toFixed(1) + '" y1="70" x2="' + x.toFixed(1) + '" y2="77"/>';
+      if (i % 2 === 0) s += '<text class="lbl" x="' + (x - 3).toFixed(1) + '" y="92">' + i + '</text>';
+    }
+    s += '<path class="arch" d="M40 70 Q320 -20 600 70"/>';
+    for (var h = 1; h < 14; h++) {
+      var t = h / 14, hx = 40 + 560 * t, hy = 70 - 180 * t * (1 - t);
+      s += '<line class="hang" x1="' + hx.toFixed(1) + '" y1="' + hy.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="70"/>';
+    }
+    s += '<text class="pi" x="2" y="62">π</text>';
+    s += '<g transform="translate(618 46)"><ellipse class="orb" rx="17" ry="6"/><ellipse class="orb" rx="17" ry="6" transform="rotate(60)"/><ellipse class="orb" rx="17" ry="6" transform="rotate(120)"/><circle class="nuc" r="3"/></g>';
+    $('#bridge').innerHTML = s;
+  })();
+
+  /* ---------- Content ---------- */
+  var FACTS = [
+    'સૂર્યનો પ્રકાશ પૃથ્વી સુધી પહોંચતાં લગભગ 8 મિનિટ 20 સેકન્ડ લે છે.',
+    'પ્રથમ n અયુગ્મ સંખ્યાઓનો સરવાળો હંમેશાં n² થાય છે. દા.ત. 1 + 3 + 5 = 9 = 3².',
+    'શૂન્ય સાથેની ગણતરીના નિયમો સૌપ્રથમ ભારતીય ગણિતજ્ઞ બ્રહ્મગુપ્તે લખ્યા હતા.',
+    'પાણી 4°C તાપમાને સૌથી વધુ ઘનતા ધરાવે છે, એટલે જ તળાવ ઉપરથી થીજે છે.',
+    'વીજળીની ચમક પહેલાં દેખાય છે અને ગર્જના પછી સંભળાય છે, કારણ કે પ્રકાશ અવાજ કરતાં ઘણો ઝડપી છે.',
+    'માનવ શરીરનું સૌથી લાંબું હાડકું જાંઘનું હાડકું (ફિમર) છે.'
+  ];
+  var CHIPS = [
+    'પાયથાગોરસનું પ્રમેય સમજાવો',
+    'ઓહ્મનો નિયમ શું છે?',
+    'દ્વિઘાત સમીકરણ ઉકેલવાની રીત સમજાવો',
+    'પ્રકાશનું પરાવર્તન કેવી રીતે થાય છે?',
+    'સમાંતર શ્રેણીનું nમું પદ શોધવાનું સૂત્ર'
+  ];
+  var PUZZLES = [
+    { t: 'ગણિત', q: 'એક સંખ્યાને 5 વડે ગુણી તેમાં 3 ઉમેરતાં 38 મળે છે. તો તે સંખ્યા કઈ?', a: '5x + 3 = 38 ⇒ 5x = 35 ⇒ x = 7.' },
+    { t: 'ગણિત', q: 'પ્રથમ 6 અયુગ્મ સંખ્યાઓનો સરવાળો કેટલો થાય? તેમાં કોઈ પેટર્ન દેખાય છે?', a: '1 + 3 + 5 + 7 + 9 + 11 = 36 = 6². પ્રથમ n અયુગ્મ સંખ્યાઓનો સરવાળો n² થાય છે.' },
+    { t: 'વિજ્ઞાન', q: 'હવા ન હોય ત્યાં એક ભારે અને એક હલકો પથ્થર એક જ ઊંચાઈએથી એકસાથે છોડીએ, તો કયો પહેલાં જમીન પર પહોંચશે?', a: 'બંને એકસાથે પહોંચશે, કારણ કે મુક્ત પતનમાં ગુરુત્વ પ્રવેગ g બધા પદાર્થો માટે સમાન હોય છે.' },
+    { t: 'ગણિત', q: '3:00 વાગ્યે ઘડિયાળના કલાક કાંટા અને મિનિટ કાંટા વચ્ચેનો ખૂણો કેટલો હોય?', a: '90°. મિનિટનો કાંટો 12 પર અને કલાકનો કાંટો 3 પર હોય છે, એટલે 3 × 30° = 90°.' },
+    { t: 'વિજ્ઞાન', q: 'બરફ પાણી પર કેમ તરે છે?', a: 'બરફની ઘનતા પાણી કરતાં ઓછી છે (લગભગ 0.92 g/cm³), કારણ કે થીજતાં અણુઓ ખુલ્લી ષટ્કોણીય રચનામાં ગોઠવાય છે અને કદ વધે છે.' },
+    { t: 'ગણિત', q: 'ત્રણ ક્રમિક પૂર્ણાંકોનો સરવાળો 72 છે. તો તે ત્રણ સંખ્યાઓ કઈ?', a: 'મધ્યની સંખ્યા x હોય તો (x − 1) + x + (x + 1) = 3x = 72 ⇒ x = 24. સંખ્યાઓ: 23, 24, 25.' },
+    { t: 'ગણિત', q: '7 લિટર અને 3 લિટરનાં બે વાસણથી બરાબર 5 લિટર પાણી કેવી રીતે માપશો?', a: '7 ભરો ⇒ 3 માં રેડો (7 માં 4 બાકી) ⇒ 3 ખાલી કરો ⇒ 4 માંથી 3 માં રેડો (7 માં 1 બાકી) ⇒ 3 ખાલી કરો ⇒ 1 લિટર 3 માં નાખો ⇒ 7 ફરી ભરો ⇒ 3 ભરવા 2 લિટર કાઢો ⇒ 7 માં 5 લિટર રહેશે.' },
+    { t: 'વિજ્ઞાન', q: 'શૂન્યાવકાશમાં અવાજ કેમ સંભળાતો નથી?', a: 'અવાજ યાંત્રિક તરંગ છે અને તેને પ્રસરવા માટે હવા, પાણી કે ઘન જેવું માધ્યમ જોઈએ. શૂન્યાવકાશમાં માધ્યમ નથી.' }
+  ];
+
+  /* ---------- Phonetic Gujarati ---------- */
+  var C = { kh: 'ખ', gh: 'ઘ', chh: 'છ', ch: 'ચ', jh: 'ઝ', Th: 'ઠ', Dh: 'ઢ', th: 'થ', dh: 'ધ', ph: 'ફ', bh: 'ભ', sh: 'શ', Sh: 'ષ', ksh: 'ક્ષ', gy: 'જ્ઞ',
+    k: 'ક', g: 'ગ', c: 'ક', j: 'જ', T: 'ટ', D: 'ડ', N: 'ણ', t: 'ત', d: 'દ', n: 'ન', p: 'પ', f: 'ફ', b: 'બ', m: 'મ', y: 'ય', r: 'ર', l: 'લ', L: 'ળ', v: 'વ', w: 'વ', s: 'સ', S: 'ષ', h: 'હ', z: 'ઝ', q: 'ક', x: 'ક્ષ' };
+  var V = { aa: ['આ', 'ા'], ai: ['ઐ', 'ૈ'], au: ['ઔ', 'ૌ'], ee: ['ઈ', 'ી'], ii: ['ઈ', 'ી'], oo: ['ઊ', 'ૂ'], uu: ['ઊ', 'ૂ'],
+    a: ['અ', ''], i: ['ઇ', 'િ'], u: ['ઉ', 'ુ'], e: ['એ', 'ે'], o: ['ઓ', 'ો'], A: ['આ', 'ા'], I: ['ઈ', 'ી'], U: ['ઊ', 'ૂ'] };
+  function translit(s) {
+    var out = '', pending = false, i = 0;
+    while (i < s.length) {
+      var m = null, len, k;
+      for (len = 3; len >= 1 && !m; len--) {
+        k = s.substr(i, len);
+        if (k.length < len) continue;
+        if (Object.prototype.hasOwnProperty.call(C, k)) m = ['c', len, C[k]];
+        else if (Object.prototype.hasOwnProperty.call(V, k)) m = ['v', len, V[k]];
+      }
+      if (!m) {
+        var ch = s[i], lo = ch.toLowerCase();
+        if (ch === 'M') { out += 'ં'; pending = false; i++; continue; }
+        if (ch === 'H') { out += 'ઃ'; pending = false; i++; continue; }
+        if (lo !== ch && Object.prototype.hasOwnProperty.call(C, lo)) m = ['c', 1, C[lo]];
+        else if (lo !== ch && Object.prototype.hasOwnProperty.call(V, lo)) m = ['v', 1, V[lo]];
+        else { out += ch; pending = false; i++; continue; }
+      }
+      if (m[0] === 'c') { if (pending) out += '્'; out += m[2]; pending = true; }
+      else { out += pending ? m[2][1] : m[2][0]; pending = false; }
+      i += m[1];
+    }
+    return out;
+  }
+
+  var ta = $('#q'), mode = 'gu', raw = '', rendered = '', wordStart = 0, last = '';
+  function setPlaceholder() {
+    ta.placeholder = mode === 'gu' ? 'અહીં લખો… (દા.ત. prashn lakho → પ્રશ્ન લખો)' : 'Type your question here…';
+  }
+  function setText(v) { ta.value = v; last = v; raw = ''; rendered = ''; }
+  function applyWord(suffix) {
+    var t = translit(raw) + (suffix || '');
+    var nv = last.slice(0, wordStart) + t + last.slice(wordStart + rendered.length);
+    var c = wordStart + t.length;
+    ta.value = nv; last = nv;
+    try { ta.setSelectionRange(c, c); } catch (e) {}
+    if (suffix) { raw = ''; rendered = ''; } else { rendered = t; }
+  }
+  function handleChange(v) {
+    var p = 0, max = Math.min(last.length, v.length);
+    while (p < max && last[p] === v[p]) p++;
+    var s = 0;
+    while (s < max - p && last[last.length - 1 - s] === v[v.length - 1 - s]) s++;
+    var removed = last.slice(p, last.length - s), ins = v.slice(p, v.length - s);
+    var wordEnd = wordStart + rendered.length;
+    if (raw && ins === '' && removed.length && p + removed.length === wordEnd) {
+      raw = raw.slice(0, -1);
+      applyWord();
+      return;
+    }
+    var m = removed === '' ? ins.match(/^([A-Za-z]{1,24})([^A-Za-z]{0,2})$/) : null;
+    if (m) {
+      if (!raw || p !== wordEnd) { raw = ''; rendered = ''; wordStart = p; }
+      raw += m[1];
+      applyWord(m[2]);
+      return;
+    }
+    raw = ''; rendered = ''; last = v;
+  }
+  ta.addEventListener('input', function (e) {
+    if (mode !== 'gu') { last = ta.value; return; }
+    if (e.isComposing) return;
+    if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') { raw = ''; rendered = ''; last = ta.value; return; }
+    handleChange(ta.value);
+  });
+  ta.addEventListener('compositionend', function () { if (mode === 'gu') handleChange(ta.value); });
+  ta.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); setMode(mode === 'gu' ? 'en' : 'gu'); return; }
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) >= 0) { raw = ''; rendered = ''; }
+  });
+  ta.addEventListener('click', function () { raw = ''; rendered = ''; });
+  ta.addEventListener('blur', function () { raw = ''; rendered = ''; });
+  function setMode(m) {
+    mode = m; raw = ''; rendered = ''; last = ta.value;
+    $('#modeGu').setAttribute('aria-pressed', m === 'gu');
+    $('#modeEn').setAttribute('aria-pressed', m === 'en');
+    setPlaceholder();
+  }
+  $('#modeGu').onclick = function () { setMode('gu'); ta.focus(); };
+  $('#modeEn').onclick = function () { setMode('en'); ta.focus(); };
+  setPlaceholder();
+
+  /* ---------- Facts and chips ---------- */
+  var fi = Math.floor(Math.random() * FACTS.length);
+  function showFact() { $('#factText').textContent = FACTS[fi]; }
+  $('#factNext').onclick = function () { fi = (fi + 1) % FACTS.length; showFact(); };
+  showFact();
+  CHIPS.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip-btn'; b.textContent = t;
+    b.onclick = function () { setText(t); ta.focus(); };
+    $('#chips').appendChild(b);
+  });
+
+  /* ---------- Capabilities ---------- */
+  var sample = null, dict = null, photo = null, canImages = false;
+  var claudeApi = window.claude;
+  function use(name) {
+    if (!claudeApi || !claudeApi.use) return Promise.resolve(null);
+    return Promise.resolve(claudeApi.use(name)).catch(function () { return null; });
+  }
+  var NOTE = $('#note');
+  function note(t) { NOTE.textContent = t || ''; }
+
+  use('sample').then(function (s) {
+    sample = s;
+    if (!s) {
+      note('જવાબ મેળવવા માટે આ પેજ claude.ai કે Claude ઍપમાં સાઇન ઇન કરીને ખોલો.');
+      return;
+    }
+    $('#go').disabled = false;
+    if (s.limits) {
+      s.limits().then(function (l) {
+        if (l && l.images) {
+          canImages = true;
+          $('#photoBtn').hidden = false;
+          if (l.images.mediaTypes && l.images.mediaTypes.length) $('#photoIn').accept = l.images.mediaTypes.join(',');
+        }
+      }).catch(function () {});
+    }
+  });
+
+  use('dictation').then(function (d) {
+    dict = d;
+    if (!d) return;
+    $('#micWrap').hidden = false;
+    d.onPartial(function (e) { $('#partial').textContent = e.text || ''; });
+    d.onFinal(function (e) {
+      var v = ta.value, s0 = ta.selectionStart == null ? v.length : ta.selectionStart, s1 = ta.selectionEnd == null ? s0 : ta.selectionEnd;
+      var t = e.text || '';
+      if (!v.slice(0, s0).length) t = t.replace(/^\s+/, '');
+      var nv = v.slice(0, s0) + t + v.slice(s1);
+      setText(nv);
+      var c = s0 + t.length;
+      try { ta.setSelectionRange(c, c); } catch (x) {}
+    });
+    d.onState(function (e) {
+      var on = e.state === 'listening' || e.state === 'starting';
+      $('#mic').setAttribute('aria-pressed', on);
+      $('#micTxt').textContent = on ? 'સાંભળી રહ્યા છીએ… (રોકવા દબાવો)' : 'બોલીને પૂછો';
+      if (e.state === 'idle') {
+        $('#partial').textContent = '';
+        if (e.reason === 'unavailable') { note('આ ભાષામાં બોલવાનું શક્ય નથી. બીજી ભાષા પસંદ કરી જુઓ.'); $('#micLang').value = 'en'; }
+        else if (e.reason === 'not_granted') note('માઇક્રોફોનની પરવાનગી મળી નથી. પ્રશ્ન ટાઇપ કરી શકો છો.');
+        else if (e.reason === 'rate_limited' || e.reason === 'upstream_error') note('અવાજ ઓળખી શકાયો નથી. થોડીવાર પછી ફરી પ્રયત્ન કરો.');
+      }
+    });
+  });
+  $('#mic').onclick = function () {
+    if (!dict) return;
+    note('');
+    if (dict.active()) { dict.stop(); return; }
+    var lang = $('#micLang').value;
+    var p = dict.start(lang ? { language: lang } : {});
+    if (p && p.catch) p.catch(function (err) {
+      if (!err) return;
+      if (err.code === 'unavailable') { note('આ ભાષામાં બોલવાનું શક્ય નથી. બીજી ભાષા પસંદ કરો.'); $('#micLang').value = 'en'; }
+      else if (err.code === 'not_granted') note('માઇક્રોફોનની પરવાનગી મળી નથી. પ્રશ્ન ટાઇપ કરી શકો છો.');
+      else if (err.code !== 'stopped' && err.code !== 'dismissed') note('અવાજ ચાલુ થઈ શક્યો નથી. પ્રશ્ન ટાઇપ કરી શકો છો.');
+    });
+  };
+
+  /* ---------- Photo ---------- */
+  var thumbURL = null;
+  function clearPhoto() {
+    photo = null; $('#photoIn').value = '';
+    if (thumbURL) { URL.revokeObjectURL(thumbURL); thumbURL = null; }
+    $('#thumb').classList.remove('on');
+  }
+  $('#photoIn').onchange = function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    photo = f;
+    if (thumbURL) URL.revokeObjectURL(thumbURL);
+    thumbURL = URL.createObjectURL(f);
+    $('#thumbImg').src = thumbURL;
+    $('#thumb').classList.add('on');
+    note('');
+  };
+  $('#thumbX').onclick = clearPhoto;
+
+  /* ---------- Rendering helpers ---------- */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function inl(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function blocks(text) {
+    var lines = text.replace(/\r/g, '').split('\n'), html = '', list = null, para = [];
+    function close() { if (list) { html += '</' + list + '>'; list = null; } }
+    function flush() { if (para.length) { html += '<p>' + para.map(inl).join('<br>') + '</p>'; para = []; } }
+    lines.forEach(function (raw) {
+      var t = raw.trim(), m;
+      if (!t) { flush(); close(); return; }
+      if ((m = t.match(/^#{1,4}\s+(.*)$/))) { flush(); close(); html += '<h4>' + inl(m[1]) + '</h4>'; return; }
+      if ((m = t.match(/^[-*•]\s+(.*)$/))) { flush(); if (list !== 'ul') { close(); html += '<ul>'; list = 'ul'; } html += '<li>' + inl(m[1]) + '</li>'; return; }
+      if ((m = t.match(/^(\d{1,2})[.)]\s+(.*)$/))) { flush(); if (list !== 'ol') { close(); html += '<ol>'; list = 'ol'; } html += '<li value="' + m[1] + '">' + inl(m[2]) + '</li>'; return; }
+      close(); para.push(t);
+    });
+    flush(); close();
+    return html;
+  }
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var OKTAG = { svg: 1, g: 1, line: 1, polyline: 1, polygon: 1, rect: 1, circle: 1, ellipse: 1, path: 1, text: 1, tspan: 1, defs: 1, marker: 1 };
+  var OKATTR = {};
+  ('viewbox x y x1 y1 x2 y2 cx cy r rx ry width height d points fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin font-size font-weight font-style text-anchor dominant-baseline transform marker-end marker-start id opacity markerwidth markerheight refx refy orient markerunits dx dy fill-opacity stroke-opacity').split(' ').forEach(function (a) { OKATTR[a] = 1; });
+  var svgSeq = 0;
+  function cleanSvg(str) {
+    var doc;
+    try { doc = new DOMParser().parseFromString(str, 'text/html'); } catch (e) { return ''; }
+    var root = doc.body && doc.body.querySelector('svg');
+    if (!root) return '';
+    var prefix = 'sv' + (++svgSeq) + '-';
+    function build(src) {
+      var tag = src.localName.toLowerCase();
+      if (!OKTAG[tag]) return null;
+      var el = document.createElementNS(SVGNS, src.localName);
+      for (var i = 0; i < src.attributes.length; i++) {
+        var a = src.attributes[i], n = a.name.toLowerCase(), v = a.value;
+        if (!OKATTR[n]) continue;
+        if (/javascript:|expression\(|[<>]/i.test(v)) continue;
+        if (n === 'id') { if (!/^[\w-]+$/.test(v)) continue; v = prefix + v; }
+        else if (/url\(/i.test(v)) {
+          var um = v.match(/^url\(#([\w-]+)\)$/);
+          if (!um || ['marker-end', 'marker-start', 'fill', 'stroke'].indexOf(n) < 0) continue;
+          v = 'url(#' + prefix + um[1] + ')';
+        }
+        el.setAttribute(a.name, v);
+      }
+      for (var c = src.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) el.appendChild(document.createTextNode(c.nodeValue));
+        else if (c.nodeType === 1) { var k = build(c); if (k) el.appendChild(k); }
+      }
+      return el;
+    }
+    var out = build(root);
+    if (!out) return '';
+    out.removeAttribute('width'); out.removeAttribute('height');
+    if (!out.getAttribute('viewBox')) out.setAttribute('viewBox', '0 0 400 260');
+    out.setAttribute('role', 'img'); out.setAttribute('aria-label', 'આકૃતિ');
+    out.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    return out.outerHTML;
+  }
+  function renderSection(text) {
+    var svgs = [];
+    var t = text.replace(/<svg[\s\S]*?<\/svg>/gi, function (m) { svgs.push(m); return '\n\n@@SVG' + (svgs.length - 1) + '@@\n\n'; });
+    var open = t.search(/<svg/i);
+    if (open >= 0) t = t.slice(0, open) + '\n\n@@PEND@@\n\n';
+    var html = blocks(t);
+    html = html.replace(/<p>@@SVG(\d+)@@<\/p>/g, function (m, i) {
+      var s = cleanSvg(svgs[+i]);
+      return s ? '<figure class="fig">' + s + '<figcaption>આકૃતિ</figcaption></figure>' : '';
+    });
+    html = html.replace(/<p>@@PEND@@<\/p>/g, '<p class="pend">આકૃતિ દોરાઈ રહી છે…</p>');
+    return html;
+  }
+
+  /* ---------- Answer UI ---------- */
+  var TITLES = ['', 'વિસ્તૃત ઉત્તર', 'ગાણિતિક કે વૈજ્ઞાનિક પદોની વ્યાખ્યા', 'આ પ્રશ્ન સંદર્ભિત અન્ય મુદ્દાઓ', 'પ્રશ્નને સમાન અન્ય સ્વાધ્યાય પ્રશ્નો', 'CBQ', 'CBQ ઉત્તર'];
+  var STXT = { wait: 'રાહ જુઓ', live: 'લખાય છે', done: 'તૈયાર' };
+  var secEls = [null];
+  (function () {
+    for (var n = 1; n <= 6; n++) {
+      var d = document.createElement('details');
+      d.className = 'sec'; d.dataset.state = 'wait'; if (n === 1) d.open = true;
+      d.innerHTML = '<summary><span class="num">' + n + '</span><h3>' + TITLES[n] + '</h3><span class="st">' + STXT.wait + '</span></summary><div class="body"></div>';
+      $('#secs').appendChild(d);
+      secEls.push({ d: d, st: d.querySelector('.st'), body: d.querySelector('.body'), cache: null, interactive: false });
+    }
+  })();
+  function setState(n, s) { var e = secEls[n]; e.d.dataset.state = s; e.st.textContent = STXT[s]; }
+
+  function split(text, final) {
+    var re = /@@([1-6])@@/g, marks = [], m;
+    while ((m = re.exec(text))) marks.push({ n: +m[1], at: m.index, end: m.index + m[0].length });
+    var secs = {};
+    marks.forEach(function (mk, i) {
+      var to = i + 1 < marks.length ? marks[i + 1].at : text.length;
+      var body = text.slice(mk.end, to);
+      if (i === marks.length - 1 && !final) body = body.replace(/@{1,2}[1-6]?@?$/, '');
+      secs[mk.n] = body.trim();
+    });
+    return { secs: secs, lastN: marks.length ? marks[marks.length - 1].n : 0 };
+  }
+  function paint(text, final) {
+    var oi = text.indexOf('@@OUT@@');
+    if (oi >= 0) {
+      $('#secs').hidden = true;
+      var ob = $('#outBox'); ob.hidden = false; ob.innerHTML = blocks(text.slice(oi + 7).trim());
+      return null;
+    }
+    $('#outBox').hidden = true; $('#secs').hidden = false;
+    var r = split(text, final);
+    for (var n = 1; n <= 6; n++) {
+      var e = secEls[n];
+      if (r.secs[n] === undefined) { setState(n, 'wait'); continue; }
+      setState(n, (!final && r.lastN === n) ? 'live' : 'done');
+      if (r.secs[n] !== e.cache) {
+        e.cache = r.secs[n];
+        if (!e.interactive) e.body.innerHTML = renderSection(r.secs[n]);
+      }
+    }
+    return r.secs;
+  }
+
+  /* ---------- CBQ ---------- */
+  function parseCBQ(t) {
+    var cases = [], cur = null, q = null;
+    t.split('\n').forEach(function (raw) {
+      var line = raw.trim(), m;
+      if (!line) return;
+      if ((m = line.match(/^CASE\s*(\d+)\s*:\s*(.*)$/i))) { cur = { n: m[1], text: m[2] ? [m[2]] : [], qs: [] }; cases.push(cur); q = null; return; }
+      if (!cur) return;
+      if ((m = line.match(/^Q\s*(\d+\.\d+)\s*:\s*(.*)$/i))) { q = { id: m[1], text: m[2], opts: {} }; cur.qs.push(q); return; }
+      if ((m = line.match(/^\(?([A-D])\)\s*(.*)$/))) { if (q) q.opts[m[1]] = m[2]; return; }
+      if (q && !Object.keys(q.opts).length) q.text += ' ' + line;
+      else if (!q) cur.text.push(line);
+    });
+    return cases;
+  }
+  function parseKey(t) {
+    var key = {}, exp = {}, order = [];
+    (t || '').split('\n').forEach(function (raw) {
+      var line = raw.trim(), m;
+      if ((m = line.match(/^KEY\s*:\s*(.*)$/i))) {
+        var re = /(\d+\.\d+)\s*[=:\-]\s*\(?([A-D])\)?/g, k;
+        while ((k = re.exec(m[1]))) { key[k[1]] = k[2]; order.push(k[1]); }
+      } else if ((m = line.match(/^EXP\s*(\d+\.\d+)\s*:\s*(.*)$/i))) { exp[m[1]] = m[2]; }
+    });
+    return { key: key, exp: exp, order: order };
+  }
+  function renderKey(t) {
+    var k = parseKey(t);
+    if (!k.order.length) return null;
+    var h = '<p class="key">ઉત્તરો : ' + k.order.map(function (id) { return esc(id) + ' - ' + esc(k.key[id]); }).join(', ') + '</p><ul>';
+    k.order.forEach(function (id) { if (k.exp[id]) h += '<li><strong>' + esc(id) + '</strong> ' + inl(k.exp[id]) + '</li>'; });
+    return h + '</ul>';
+  }
+  function buildCBQ(s5, s6) {
+    var cases = parseCBQ(s5 || '');
+    if (!cases.length) return null;
+    var ok = cases.every(function (c) { return c.qs.length && c.qs.every(function (q) { return ['A', 'B', 'C', 'D'].every(function (x) { return q.opts[x]; }); }); });
+    if (!ok) return null;
+    var K = parseKey(s6), total = 0, answered = 0, correct = 0;
+    cases.forEach(function (c) { total += c.qs.length; });
+    var root = document.createElement('div');
+    var score = document.createElement('p'); score.className = 'score'; score.hidden = true;
+    cases.forEach(function (c) {
+      var box = document.createElement('div'); box.className = 'case';
+      var ch = document.createElement('div'); ch.className = 'ch'; ch.textContent = 'પ્રશ્ન ' + c.n + ' :'; box.appendChild(ch);
+      var ct = document.createElement('div'); ct.className = 'ctext'; ct.innerHTML = blocks(c.text.join('\n')); box.appendChild(ct);
+      c.qs.forEach(function (q) {
+        var qb = document.createElement('div'); qb.className = 'qb';
+        var qt = document.createElement('div'); qt.className = 'qt'; qt.textContent = 'પ્ર. ' + q.id + '  ' + q.text; qb.appendChild(qt);
+        var og = document.createElement('div'); og.className = 'opts'; qb.appendChild(og);
+        var fb = document.createElement('div'); fb.setAttribute('aria-live', 'polite'); qb.appendChild(fb);
+        ['A', 'B', 'C', 'D'].forEach(function (x) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+          var bb = document.createElement('b'); bb.textContent = '(' + x + ')';
+          var sp = document.createElement('span'); sp.textContent = q.opts[x];
+          b.appendChild(bb); b.appendChild(sp);
+          b.onclick = function () {
+            var right = K.key[q.id];
+            og.querySelectorAll('.opt').forEach(function (o) { o.disabled = true; });
+            answered++;
+            if (!right) { b.classList.add('pick'); fb.className = 'fb'; fb.textContent = 'તમારો ઉત્તર નોંધાયો. સાચો ઉત્તર “CBQ ઉત્તર” વિભાગમાં જુઓ.'; }
+            else {
+              var good = x === right;
+              if (good) correct++;
+              b.classList.add(good ? 'ok' : 'bad');
+              if (!good) { og.querySelectorAll('.opt').forEach(function (o) { if (o.querySelector('b').textContent === '(' + right + ')') o.classList.add('ok'); }); }
+              fb.className = 'fb ' + (good ? 'ok' : 'bad');
+              var lead = good ? '<b class="t-ok">✓ સાચો ઉત્તર.</b> ' : '<b class="t-bad">✗ ફરી વિચારો. સાચો ઉત્તર (' + esc(right) + ').</b> ';
+              fb.innerHTML = lead + (K.exp[q.id] ? inl(K.exp[q.id]) : '');
+            }
+            if (answered === total) { score.hidden = false; score.textContent = 'તમારો સ્કોર : ' + correct + ' / ' + total; }
+          };
+          og.appendChild(b);
+        });
+        box.appendChild(qb);
+      });
+      root.appendChild(box);
+    });
+    root.appendChild(score);
+    return root;
+  }
+
+  /* ---------- Asking ---------- */
+  var busy = false, ctl = null, latest = '', gotText = false, raf = 0, ticker = 0, lastQ = '';
+  var WAIT = ['પ્રશ્ન ગુરુકુળમાં પહોંચી ગયો છે', 'પાઠયપુસ્તકનાં પાનાં ફેરવાઈ રહ્યાં છે', 'ગણતરી બે વાર ચકાસાઈ રહી છે', 'આકૃતિ દોરવાની તૈયારી ચાલે છે', 'CBQ ના કેસ ગોઠવાઈ રહ્યા છે'];
+  function msg(t, dots) { var m = $('#msg'); m.textContent = t || ''; m.classList.toggle('dots', !!dots); }
+  function errText(code) {
+    switch (code) {
+      case 'not_granted': return 'જવાબ મેળવવા માટે પરવાનગી જરૂરી છે. ફરી “પ્રશ્ન પૂછો” દબાવી પરવાનગી આપો.';
+      case 'sampling_disabled': case 'not_declared': case 'capability_disabled': case 'capability_removed': return 'આ સુવિધા અહીં ચાલુ થઈ શકી નથી. claude.ai કે Claude ઍપમાં સાઇન ઇન કરીને ખોલો.';
+      case 'rate_limited': return 'હાલ ઘણા પ્રશ્નો પુછાઈ ગયા છે. થોડીવાર રાહ જોઈને ફરી પૂછો.';
+      case 'image_rejected': case 'images_unavailable': return 'આ ફોટો વાંચી શકાયો નથી. બીજો, સ્પષ્ટ ફોટો પસંદ કરો અથવા પ્રશ્ન લખો.';
+      case 'prompt_too_large': return 'પ્રશ્ન બહુ લાંબો છે. તેને ટૂંકો કરીને પૂછો.';
+      case 'refused': return 'આ પ્રશ્નનો જવાબ આપી શકાયો નથી. પ્રશ્ન બદલીને પૂછો.';
+      case 'session_expired': return 'ફરી સાઇન ઇન કરવું પડશે.';
+      default: return 'જવાબ મેળવવામાં અડચણ આવી. ફરી પ્રયત્ન કરો.';
+    }
+  }
+  function buildPrompt(q, hasPhoto) {
+    return [
+      'You are the teacher behind "શારદાસેતુ ગુરુકુળ", a study site for Gujarat Board students of Standard 9 and Standard 10 Mathematics and Science.',
+      'Textbook basis: the GCERT (Gujarat Council of Educational Research and Training) Std 9 and Std 10 Mathematics and Science textbooks, Gujarati medium. Use their terminology, notation, methods, units and the style of their exercises (સ્વાધ્યાય).',
+      hasPhoto ? 'A photo is attached. It contains the student\'s question (printed or handwritten). Read the question from the photo first, and answer that. Any typed text below is extra context.' : '',
+      'Write everything in Gujarati script, in simple language for a 14 to 16 year old. When a key technical term first appears, add its English term in brackets. Keep digits as 0-9. Do not use LaTeX. Write maths with Unicode symbols (x², √, π, ½, ×, ÷, ≠, ≤, ≥, °, →, ⇒). Put each calculation step on its own line. Do not use tables.',
+      'Allowed text markup: **bold**, lines starting with "- " for bullets, lines starting with "1. " for numbered steps, "## " for a small heading, blank line between paragraphs. Nothing else.',
+      'If the question is not about Std 9-10 Mathematics or Science, reply with only the marker @@OUT@@ followed by one or two friendly Gujarati sentences saying this site answers only Std 9-10 Maths and Science questions, and suggest one example of what to ask.',
+      'Otherwise output exactly six sections. Start each with its marker alone on a line: @@1@@, @@2@@, @@3@@, @@4@@, @@5@@, @@6@@. Write no text before @@1@@.',
+      '@@1@@ વિસ્તૃત ઉત્તર: a complete textbook-style model answer. For maths: આપેલ / શોધવું, then numbered steps with every calculation, then the final answer in bold. For science: explain the concept with reasons, give the formula with units, and a short worked numerical example if the question is numerical. If the question is ambiguous or has a typing error, say in the first line how you understood it. Keep it focused, at most about 25 lines.',
+      'If a figure helps (geometry figure, ray diagram, circuit, force diagram, graph, apparatus), include exactly ONE inline <svg> inside section 1, with the opening and closing tags each on their own line. SVG rules: viewBox="0 0 400 260"; only these elements: svg, g, line, polyline, polygon, rect, circle, ellipse, path, text, defs, marker; draw with stroke="currentColor" and fill="none", stroke-width 1.5 to 2; for text use font-size 14 and label points with letters (A, B, C) or short Gujarati words; for arrows define a marker in defs and reference it with marker-end="url(#arrow)"; no scripts, no images, no style attributes, no other colours. Make the drawing proportionate and uncluttered, with labels clear of lines. Skip the figure if it would not help.',
+      '@@2@@ વ્યાખ્યાઓ: 3 to 5 definitions of the mathematical or scientific terms used in the question and answer, in textbook wording. Format each as: **પદ (English term)** : definition, with formula and unit where relevant. Use bullets.',
+      '@@3@@ સંદર્ભિત અન્ય મુદ્દાઓ: 4 to 6 short bullets on related points the answer touches: important properties or conditions, related formulas, common mistakes, real-life uses, links to other chapters of Std 9-10.',
+      '@@4@@ સમાન સ્વાધ્યાય પ્રશ્નો: 5 practice questions like those in the GCERT exercises, rising in difficulty, as a numbered list. After each question add its final answer in brackets like (જવાબ: …). Recompute each final answer before writing it.',
+      '@@5@@ CBQ: exactly two competency-based cases on this topic, in this exact plain format (the tags stay in English, the content is Gujarati):',
+      'CASE 1: <a real-life scenario of 3 to 6 lines, using familiar situations and concrete numbers; bullet conditions may start with "- ">',
+      'Q 1.1: <question that needs application or reasoning, not recall>',
+      '(A) <option>',
+      '(B) <option>',
+      '(C) <option>',
+      '(D) <option>',
+      'Q 1.2: <second question on the same case, four options in the same way>',
+      'CASE 2: <second scenario>',
+      'Q 2.1: ... with (A) to (D), then Q 2.2: ... with (A) to (D).',
+      'Each question has four options and exactly one correct option. Spread the correct letters across A, B, C and D. Number options in rising order. Do not mention the answers in this section.',
+      '@@6@@ CBQ ઉત્તર: the first line is exactly: KEY: 1.1=C, 1.2=B, 2.1=A, 2.2=D (with your real letters). Then one line per question in the form: EXP 1.1: <1 to 3 Gujarati sentences with the calculation or reasoning>. Before writing the KEY, re-solve every CBQ question and make sure each letter is the option whose content is actually correct.',
+      'Keep the whole reply compact.',
+      '',
+      'STUDENT QUESTION:',
+      q ? q : '(see the attached photo)'
+    ].filter(function (x) { return x !== ''; }).join('\n');
+  }
+  function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; paint(latest, false); }); }
+  function startTicker() { var i = 0; msg(WAIT[0], true); ticker = setInterval(function () { i = (i + 1) % WAIT.length; if (!gotText) msg(WAIT[i], true); }, 3500); }
+  function stopTicker() { if (ticker) { clearInterval(ticker); ticker = 0; } }
+  function resetAnswer() {
+    for (var n = 1; n <= 6; n++) { var e = secEls[n]; e.cache = null; e.interactive = false; e.body.innerHTML = ''; setState(n, 'wait'); e.d.open = n === 1; }
+    $('#outBox').hidden = true; $('#secs').hidden = false; $('#actions').hidden = true;
+  }
+  function finalize(truncated) {
+    var secs = paint(latest, true);
+    if (secs) {
+      if (secs[6]) { var kh = renderKey(secs[6]); if (kh) secEls[6].body.innerHTML = kh; }
+      if (secs[5]) {
+        var node = buildCBQ(secs[5], secs[6]);
+        if (node) { secEls[5].body.innerHTML = ''; secEls[5].body.appendChild(node); secEls[5].interactive = true; }
+      }
+    }
+    msg(truncated ? 'જવાબ લાંબો હોવાથી થોડો અધૂરો રહ્યો. નાનો કે એક જ મુદ્દાનો પ્રશ્ન પૂછી જુઓ.' : '', false);
+  }
+  async function ask(refresh) {
+    if (busy) return;
+    note('');
+    var q = ta.value.trim();
+    if (!refresh) {
+      if (!q && !photo) { note('પહેલાં પ્રશ્ન લખો, બોલો અથવા ફોટો મોકલો.'); ta.focus(); return; }
+      lastQ = q;
+    } else { q = lastQ; }
+    if (!sample) { note('જવાબ મેળવવા માટે આ પેજ claude.ai કે Claude ઍપમાં સાઇન ઇન કરીને ખોલો.'); return; }
+    busy = true; gotText = false; latest = '';
+    ctl = new AbortController();
+    $('#go').disabled = true; $('#stop').hidden = false;
+    var ans = $('#answer'); ans.hidden = false;
+    $('#echoTxt').textContent = q || 'ફોટામાં પૂછેલો પ્રશ્ન';
+    var ei = $('#echoImg');
+    if (photo && thumbURL) { ei.src = thumbURL; ei.hidden = false; } else { ei.hidden = true; }
+    resetAnswer();
+    startTicker();
+    try { ans.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+    var opts = {
+      signal: ctl.signal,
+      onText: function (u) { if (!gotText) { gotText = true; stopTicker(); msg('જવાબ લખાઈ રહ્યો છે', true); } latest = u.text; schedule(); }
+    };
+    if (photo && canImages) opts.images = photo;
+    if (refresh) opts.cache = { gcTime: 300000, refresh: true };
+    try {
+      var res = await sample(buildPrompt(q, !!(photo && canImages)), opts);
+      latest = res.text;
+      stopTicker();
+      finalize(res.truncated);
+    } catch (e) {
+      stopTicker();
+      var code = e && e.code;
+      if (e && e.text) { latest = e.text; gotText = true; }
+      if (gotText && latest) paint(latest, true);
+      if (code === 'cancelled') msg(latest ? 'તમે જવાબ રોક્યો.' : '', false);
+      else { msg('', false); note(errText(code)); if (!latest) { } }
+    } finally {
+      busy = false; ctl = null; stopTicker();
+      $('#go').disabled = !sample; $('#stop').hidden = true;
+      $('#actions').hidden = false;
+    }
+  }
+  $('#go').onclick = function () { ask(false); };
+  $('#stop').onclick = function () { if (ctl) ctl.abort(); };
+  $('#regen').onclick = function () { ask(true); };
+  $('#newq').onclick = function () {
+    if (busy) return;
+    setText(''); clearPhoto(); note('');
+    $('#ask').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    ta.focus();
+  };
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(false); } });
+
+  /* ---------- Footer: puzzle ---------- */
+  var pi = Math.floor(Math.random() * PUZZLES.length);
+  function showPuzzle() {
+    var p = PUZZLES[pi];
+    $('#pzTag').textContent = p.t; $('#pzText').textContent = p.q;
+    var a = $('#pzAns'); a.hidden = true; a.textContent = p.a;
+    $('#pzShow').textContent = 'જવાબ જુઓ';
+  }
+  $('#pzShow').onclick = function () { var a = $('#pzAns'); a.hidden = !a.hidden; this.textContent = a.hidden ? 'જવાબ જુઓ' : 'જવાબ છુપાવો'; };
+  $('#pzNext').onclick = function () { pi = (pi + 1 + Math.floor(Math.random() * (PUZZLES.length - 1))) % PUZZLES.length; showPuzzle(); };
+  showPuzzle();
+
+  /* ---------- Footer: speed game ---------- */
+  var streak = 0, best = 0, ans = 0;
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function newExpr() {
+    var t = rnd(3), a, b, c;
+    if (t === 0) { a = 3 + rnd(10); b = 3 + rnd(10); c = 1 + rnd(20); $('#spExpr').textContent = a + ' × ' + b + ' + ' + c; ans = a * b + c; }
+    else if (t === 1) { a = 11 + rnd(9); $('#spExpr').textContent = a + '²'; ans = a * a; }
+    else { a = 6 + rnd(15); $('#spExpr').textContent = '√' + (a * a); ans = a; }
+    $('#spIn').value = '';
+  }
+  function scoreTag() { $('#spScore').textContent = 'સતત સાચા: ' + streak + ' · સૌથી વધુ: ' + best; }
+  function check() {
+    var v = $('#spIn').value.trim(), m = $('#spMsg');
+    if (!v) { m.className = 'gmsg'; m.textContent = 'પહેલાં જવાબ લખો.'; return; }
+    if (Number(v) === ans) { streak++; if (streak > best) best = streak; m.className = 'gmsg ok'; m.textContent = 'વાહ! સાચો જવાબ.'; scoreTag(); newExpr(); }
+    else { m.className = 'gmsg no'; m.textContent = 'ફરી પ્રયત્ન કરો. સાચો જવાબ ' + ans + ' છે.'; streak = 0; scoreTag(); newExpr(); }
+  }
+  $('#spGo').onclick = check;
+  $('#spIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+  $('#spSkip').onclick = function () { $('#spMsg').className = 'gmsg'; $('#spMsg').textContent = ''; streak = 0; scoreTag(); newExpr(); };
+  newExpr(); scoreTag();
+})();
+</script>
+
+</body></html>
